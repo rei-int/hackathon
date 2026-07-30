@@ -1,5 +1,6 @@
-# Install trase-os-sdk separately (private repo):
-# pip install --upgrade "git+ssh://git@github.com/TraseSystems/trase-os-sdk.git@v0.1.0#subdirectory=python"
+# trase-os-sdk is installed from your local Hackathon checkout via:
+#   ./scripts/setup_local.sh
+# That script looks for ../trase-os-sdk/python by default, or uses TRASE_OS_SDK_PATH from .env.
 
 notion-client>=2.2.1
 jinja2>=3.1.0

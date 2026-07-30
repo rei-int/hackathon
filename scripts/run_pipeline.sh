@@ -2,14 +2,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT"
-
-if [[ -f .env ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source .env
-  set +a
-fi
+# shellcheck disable=SC1091
+source "$ROOT/scripts/_activate_env.sh"
+activate_project_env "$ROOT"
 
 LOCAL_TOOLS=(
   "--with-local-tools=tools/notion_tools.py"
@@ -63,9 +58,10 @@ Usage:
   DEFINITION_ID=<id> ./scripts/run_pipeline.sh draft
 
 Before running:
-  1. trase-os-sdk login
-  2. ./scripts/run_tool_worker.sh   (separate terminal)
-  3. Fill .env with NOTION_API_KEY and NOTION_REVIEW_PARENT_PAGE_ID
+  1. ./scripts/setup_local.sh       (installs sibling ../trase-os-sdk into .venv)
+  2. trase-os-sdk login
+  3. ./scripts/run_tool_worker.sh   (separate terminal)
+  4. Fill .env with NOTION_API_KEY and NOTION_REVIEW_PARENT_PAGE_ID
 EOF
     ;;
 esac

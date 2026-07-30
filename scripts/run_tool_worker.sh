@@ -2,14 +2,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT"
-
-if [[ -f .env ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source .env
-  set +a
-fi
+# shellcheck disable=SC1091
+source "$ROOT/scripts/_activate_env.sh"
+activate_project_env "$ROOT"
 
 if [[ -z "${NOTION_REVIEW_PARENT_PAGE_ID:-}" ]]; then
   echo "Set NOTION_REVIEW_PARENT_PAGE_ID in .env before running ingest_and_review." >&2
