@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <p>Summary digest generated on {{ generated_at }}</p>
+    {% for page in pages %}
+    <hr />
+    <h2>{{ page.page_name }}</h2>
+    <p><strong>Source:</strong> {{ page.source_type }} — {{ page.source_ref }}</p>
+    <p><strong>Review ID:</strong> {{ page.review_id }}</p>
+    <div>{{ page.summary_html | safe }}</div>
+    {% endfor %}
+  </body>
+</html>

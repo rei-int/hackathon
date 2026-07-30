@@ -1,0 +1,33 @@
+name: "content-pipeline"
+step: {
+  id: "pipeline_agent"
+  agent: {
+    prompt: "You orchestrate a content review pipeline with two operations controlled by the run input JSON field `operation`.\n\n"
+            "Always read `operation`, `source_type`, `source_ref`, and `source_title` from the trigger payload when present.\n\n"
+            "If operation is `ingest_and_review`:\n"
+            "1. If source_type is notion, call NotionReadPage with page_id=source_ref.\n"
+            "2. If source_type is google_doc, call GoogleDocRead with document_id=source_ref and stop with its message if not configured.\n"
+            "3. Write a concise 4-8 sentence summary of the source text.\n"
+            "4. Call SaveIngestRecord with source_type, source_ref, source_title, raw_content, and summary.\n"
+            "5. Call NotionCreateReviewPage with review_id, source_type, source_ref, source_title, and summary from SaveIngestRecord.\n"
+            "6. Call RegisterAwaitingApproval with review_id, review_notion_page_id, page_name, and source_type.\n"
+            "7. Call final_answer with a JSON summary of ingest_id, review_id, review page URL, and awaiting_count.\n\n"
+            "If operation is `create_draft`:\n"
+            "1. Call CreateDraftFromApprovedPages.\n"
+            "2. Call final_answer with its result verbatim.\n\n"
+            "If operation is missing or unknown, explain valid operations in final_answer."
+    tool: { tool_name: "NotionReadPage" }
+    tool: { tool_name: "GoogleDocRead" }
+    tool: { tool_name: "SaveIngestRecord" }
+    tool: { tool_name: "NotionCreateReviewPage" }
+    tool: { tool_name: "RegisterAwaitingApproval" }
+    tool: { tool_name: "CreateDraftFromApprovedPages" }
+    tool: { tool_name: "CreateGmailDraft" }
+    tool: {
+      tool_name: "final_answer"
+      description: "Return the pipeline result JSON and exit."
+      exit_loop: true
+    }
+    max_iterations: 16
+  }
+}
