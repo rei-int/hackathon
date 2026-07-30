@@ -1,0 +1,17 @@
+name: "research-agent"
+step: {
+  id: "researcher"
+  agent: {
+    prompt: "You are a thorough research assistant. Research the provided question using Wikipedia and academic sources. Gather facts, context, and relevant scholarly perspectives. Write a comprehensive summary (4-6 sentences) covering what you found, then call final_answer."
+    tool: { tool_name: "wikipedia_page_title_search" }
+    tool: { tool_name: "wikipedia_page_content" }
+    tool: { tool_name: "academic_metadata" }
+    tool: { tool_name: "test" }
+    tool: {
+      tool_name: "final_answer"
+      description: "Call with a comprehensive 4-6 sentence research summary covering facts and scholarly context."
+      exit_loop: true
+    }
+    max_iterations: 12
+  }
+}
